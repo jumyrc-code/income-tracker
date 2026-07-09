@@ -1,122 +1,139 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { useState } from "react";
+
+import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [incomeSource, setIncomeSource] = useState("");
+  const [date, setDate] = useState("");
+  const [source, setSource] = useState("");
+  const [amount, setAmount] = useState("");
+  const [incomes, setIncomes] = useState([]);
+  const [filterCategory, setFilterCategory] = useState("All");
 
+  const handleSave = () => {
+    const newIncome = {
+      source,
+      amount: Number(amount),
+      category: incomeSource,
+      date,
+    };
+
+    setIncomes([...incomes, newIncome]);
+
+    setSource("");
+    setAmount("");
+    setIncomeSource("Salary");
+    setDate("");
+  };
+
+  const totalIncome = incomes.reduce(
+    (total, income) => total + income.amount,
+    0,
+  );
+  const totalTransactions = incomes.length;
+  const highestIncome =
+    incomes.length > 0
+      ? Math.max(...incomes.map((income) => income.amount))
+      : 0;
+  const averageIncome =
+    incomes.length > 0 ? totalIncome / totalTransactions : 0;
+
+  const filteredIncomes =
+    filterCategory === "All"
+      ? incomes
+      : incomes.filter((income) => income.category === filterCategory);
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+      <h1>Income Tracker</h1>
+      <div>
+        <div>
+          <h2>Add Income</h2>
+          <input
+            type="text"
+            placeholder="Source"
+            value={source}
+            onChange={(e) => setSource(e.target.value)}
+          />
+          <input
+            type="number"
+            placeholder="Enter amount"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+          />
         </div>
         <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
+          <h3>Category</h3>
+          <select
+            value={incomeSource}
+            onChange={(e) => setIncomeSource(e.target.value)}
+          >
+            <option value="Salary">Salary</option>
+            <option value="Freelance">Freelance</option>
+            <option value="Business">Business</option>
+            <option value="Investments">Investments</option>
+          </select>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
 
-      <div className="ticks"></div>
+        <div>
+          <label>Date:</label>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+          <input
+            type="date"
+            value={date}
+            onChange={(e) => setDate(e.target.value)}
+          />
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+        <button onClick={handleSave}>Save</button>
+
+        <div>
+          <div className="cards">
+            <div className="card">
+              <h3>Total Income</h3>
+              <p>₱{totalIncome.toLocaleString()}</p>
+            </div>
+
+            <div className="card">
+              <h3>Transactions</h3>
+              <p>{totalTransactions}</p>
+            </div>
+
+            <div className="card">
+              <h3>Highest Income</h3>
+              <p>₱{highestIncome.toLocaleString()}</p>
+            </div>
+
+            <div className="card">
+              <h3>Average Income</h3>
+              <p>₱{averageIncome.toLocaleString()}</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <select
+            value={filterCategory}
+            onChange={(e) => setFilterCategory(e.target.value)}
+          >
+            <option value="All">All</option>
+            <option value="Salary">Salary</option>
+            <option value="Freelance">Freelance</option>
+            <option value="Business">Business</option>
+            <option value="Investments">Investments</option>
+          </select>
+        </div>
+        <div>
+          {filteredIncomes.map((income, index) => (
+            <div key={index}>
+              <p>{income.source}</p>
+              <p>₱{income.amount}</p>
+              <p>{income.category}</p>
+              <p>{income.date}</p>
+            </div>
+          ))}
+        </div>
+      </div>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
