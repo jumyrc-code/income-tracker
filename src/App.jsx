@@ -3,7 +3,7 @@ import { useState } from "react";
 import "./App.css";
 
 function App() {
-  const [incomeSource, setIncomeSource] = useState("");
+  const [incomeSource, setIncomeSource] = useState("Salary");
   const [date, setDate] = useState("");
   const [source, setSource] = useState("");
   const [amount, setAmount] = useState("");
@@ -48,21 +48,30 @@ function App() {
       <div>
         <div>
           <h2>Add Income</h2>
-          <input
-            type="text"
-            placeholder="Source"
-            value={source}
-            onChange={(e) => setSource(e.target.value)}
-          />
-          <input
-            type="number"
-            placeholder="Enter amount"
-            value={amount}
-            onChange={(e) => setAmount(e.target.value)}
-          />
+          <div>
+            <div>
+              <p>Source of Income : </p>
+              <input
+                type="text"
+                placeholder="Source"
+                value={source}
+                onChange={(e) => setSource(e.target.value)}
+              />
+            </div>
+
+            <div>
+              <p>Amount : </p>
+              <input
+                type="number"
+                placeholder="Enter amount"
+                value={amount}
+                onChange={(e) => setAmount(e.target.value)}
+              />
+            </div>
+          </div>
         </div>
         <div>
-          <h3>Category</h3>
+          <p>Category : </p>
           <select
             value={incomeSource}
             onChange={(e) => setIncomeSource(e.target.value)}
@@ -75,7 +84,7 @@ function App() {
         </div>
 
         <div>
-          <label>Date:</label>
+          <label>Date : </label>
 
           <input
             type="date"
@@ -94,17 +103,17 @@ function App() {
             </div>
 
             <div className="card">
-              <h3>Transactions</h3>
+              <h3>Transactions : </h3>
               <p>{totalTransactions}</p>
             </div>
 
             <div className="card">
-              <h3>Highest Income</h3>
+              <h3>Highest Income : </h3>
               <p>₱{highestIncome.toLocaleString()}</p>
             </div>
 
             <div className="card">
-              <h3>Average Income</h3>
+              <h3>Average Income : </h3>
               <p>₱{averageIncome.toLocaleString()}</p>
             </div>
           </div>
@@ -122,14 +131,27 @@ function App() {
           </select>
         </div>
         <div>
-          {filteredIncomes.map((income, index) => (
-            <div key={index}>
-              <p>{income.source}</p>
-              <p>₱{income.amount}</p>
-              <p>{income.category}</p>
-              <p>{income.date}</p>
-            </div>
-          ))}
+          <table border="1" cellPadding="10">
+            <thead>
+              <tr>
+                <th>Source</th>
+                <th>Amount</th>
+                <th>Category</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {filteredIncomes.map((income, index) => (
+                <tr key={index}>
+                  <td>{income.source}</td>
+                  <td>₱{income.amount}</td>
+                  <td>{income.category}</td>
+                  <td>{income.date}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
     </>
